@@ -56,7 +56,7 @@ class TestHoldAudio(unittest.TestCase):
 
     def test_pause_drops_queue(self):
         call = make_call(paused=False)
-        call.pause()
+        call.pause("sendonly")
         self.assertTrue(call.rtp.empty())
 
     def test_resume(self):
@@ -74,7 +74,7 @@ class TestHoldAudio(unittest.TestCase):
 
         def sendto(*_):
             if call.serversock.sendto.call_count == 1:
-                call.pause()
+                call.pause("sendonly")
             elif call.serversock.sendto.call_count == 3:
                 call.stop_event.set()
 

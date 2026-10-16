@@ -4,6 +4,8 @@
 import unittest
 from unittest import mock
 
+from aiortc import RTCRtpCodecParameters
+
 import engine
 
 SDP = ("v=0\r\n"
@@ -23,6 +25,8 @@ class TestSdpSsrc(unittest.TestCase):
     @mock.patch("engine.mi_reply")
     def test_bare_ssrc(self, mi_reply):
         call = mock.Mock()
+        call.codec.params = RTCRtpCodecParameters(mimeType="audio/PCMA",
+                                                  clockRate=8000, payloadType=8)
         call.get_body.return_value = "answer"
         engine.handle_call(call, "key", "INVITE", {"body": SDP})
         mi_reply.assert_called_once_with("key", "INVITE", 200, "OK", "answer")

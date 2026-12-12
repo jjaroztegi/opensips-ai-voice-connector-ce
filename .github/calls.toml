@@ -6,3 +6,4 @@ cancel = "fail"               # inconclusive: the 200 OK comes 2 ms after the 18
 dtmf-rfc4733 = "unsupported"  # no telephone-event in the answer
 dtmf-info = "unsupported"     # INFO answered 501
 timer = "unsupported"         # no Session-Expires in the 2xx
+codec-change = "unsupported"  # a re-INVITE to another codec answered 488

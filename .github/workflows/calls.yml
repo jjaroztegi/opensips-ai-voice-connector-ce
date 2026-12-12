@@ -36,7 +36,7 @@ jobs:
         target: aivc
         mock: true
         source: .
-        # main fails hold, hold-zero, reinvite-nosdp and codec-change: each goes in with its fix
-        only: greeting,bye,cancel,dtmf-rfc4733,dtmf-info,refer,refer-fail,refer-lost,codec-pcmu,codec-pcma,timer,ssrc-change,large-invite,reinvite,bye-lost,invite-retransmit
+        # main fails reinvite-nosdp and codec-change: each goes in with its fix
+        only: greeting,bye,cancel,dtmf-rfc4733,dtmf-info,refer,refer-fail,refer-lost,codec-pcmu,codec-pcma,timer,ssrc-change,large-invite,reinvite,bye-lost,invite-retransmit,hold,hold-zero
         policy: .github/calls.toml
         upload: all
